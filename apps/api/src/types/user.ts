@@ -5,4 +5,5 @@ export interface User {
     mail : string;  
     image : string;  
     isActive : boolean;
+    role : "utilisateur" | "reparateur";   
 }

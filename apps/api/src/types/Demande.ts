@@ -1,6 +1,6 @@
 import { categorie } from "./categories";
 import { Etats } from "./etats";
-import { User } from "./user";
+import { User } from "./User";
 
 export interface Demande {
     id:number;
