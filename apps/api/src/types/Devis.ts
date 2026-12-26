@@ -9,4 +9,6 @@ export interface Devis {
     prixEstime: number;
     duree: string;
     echeanceValidite: Date;
+    statut: "Actif" | "Retire" | "Accepte" | "Expire";
+    dateCreation: Date;
 }

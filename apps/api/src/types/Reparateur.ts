@@ -1,4 +1,4 @@
-import { User } from "./UserProfile";
+import { User } from "./user";
 
 export interface Reparateur extends User {
     description:string;
