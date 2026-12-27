@@ -1,4 +1,4 @@
-
+"use client";
 import type { SubmitEvent } from "react";
 
 type Props = {
