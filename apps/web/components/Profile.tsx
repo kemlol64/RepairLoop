@@ -6,9 +6,10 @@ import { useRouter } from "next/navigation";
 
 interface Props {
   user: Utilisateur | Reparateur;
+  onModifier: () => void;
 }
 
-export function Profil({ user }: Props) {
+export function Profil({ user, onModifier }: Props) {
   const router = useRouter();
 
   return (
@@ -26,7 +27,9 @@ export function Profil({ user }: Props) {
       </div>
 
       <div style={{ display: "flex", gap: 12, marginTop: 20 }}>
-        <button type="button">Modifier le profil</button>
+        <button type="button" onClick={onModifier}>
+          Modifier le profil
+        </button>
         <button type="button" onClick={() => router.push("/")}>
           Déconnexion
         </button>
