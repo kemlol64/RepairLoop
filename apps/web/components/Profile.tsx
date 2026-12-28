@@ -1,11 +1,16 @@
+"use client";
+
 import type { Reparateur } from "../../api/src/types/Reparateur";
 import type { Utilisateur } from "../../api/src/types/Utilisateur";
+import { useRouter } from "next/navigation";
 
 interface Props {
   user: Utilisateur | Reparateur;
 }
 
 export function Profil({ user }: Props) {
+  const router = useRouter();
+
   return (
     <div style={{ maxWidth: 600, margin: "0 auto",padding: 20 }}>
       <div style={{ display: "flex", gap:20, alignItems: "center" }}>
@@ -18,6 +23,13 @@ export function Profil({ user }: Props) {
           <h1>{user.nom}</h1>
           <p>{user.mail}</p>
         </div>
+      </div>
+
+      <div style={{ display: "flex", gap: 12, marginTop: 20 }}>
+        <button type="button">Modifier le profil</button>
+        <button type="button" onClick={() => router.push("/")}>
+          Déconnexion
+        </button>
       </div>
 
       {user.role === "reparateur" && (
