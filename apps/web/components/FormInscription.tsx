@@ -2,14 +2,16 @@
 import type { SubmitEvent } from "react";
 
 type Props = {
-  onInscrire: (nom: string, prenom: string, role: string) =>void;
+  onInscrire: (nom: string,prenom: string,mail: string,motDePasse: string,role: string) => void;
 };
 
 export function FormulaireInscription({ onInscrire }: Props) {
   function envoyer(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
-    const champs=new FormData(e.currentTarget);
-    onInscrire(String(champs.get("nom")), String(champs.get("prenom")), String(champs.get("role")));
+    const attributs=new FormData(e.currentTarget);
+    onInscrire(
+      String(attributs.get("nom")),String(attributs.get("prenom")),String(attributs.get("mail")),String(attributs.get("motDePasse")),String(attributs.get("role"))
+    );
   }
 
   return (
