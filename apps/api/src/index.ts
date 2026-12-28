@@ -13,6 +13,12 @@ type UtilisateurDansData = {
   mail: string;
   motDePasse: string;
   role: "utilisateur" | "reparateur";
+  image?: string;
+  description?: string;
+  categorie?: string;
+  zone?: string;
+  disponibilites?: string;
+  nbReparationTermine?: number;
 };
 
 const fichierUtilisateurs = new URL("../data/utilisateurs.json", import.meta.url);
@@ -83,6 +89,72 @@ app.post("/connexion", async (req, res) => {
     message: "Connexion réussie."
   });
 });
+
+
+
+async function modifierProfil(req: express.Request,res: express.Response,role: "utilisateur" | "reparateur") {
+  const id = Number(req.params.id);
+  const { nom, prenom, mail, image, description, categorie, zone, disponibilites, nbReparationTermine } = req.body;
+
+  if (
+    typeof nom !== "string" ||typeof prenom!== "string" ||typeof mail!== "string" ||
+    !nom ||!prenom ||!mail
+  ) {
+    return res.status(400).json({ message: "Nom, prénom et adresse e-mail sont requis." });
+  }
+
+  const utilisateurs = await lireUtilisateurs();
+  const index = utilisateurs.findIndex(
+    (u) => u.id === id && u.role === role
+  );
+
+  if (index === -1) {
+    return res.status(401).json({ message: "Profile introuvable." });
+  }
+
+  const profil = utilisateurs[index];
+  const mailExiste = utilisateurs.some(
+    (utilisateur) => utilisateur.id !== id && utilisateur.mail === mail
+  );
+
+  if (mailExiste) {
+    return res.status(409).json({ message: "Cette adresse e-mail est déjà utilisée." });
+  }
+
+
+
+
+  const profilModifie: UtilisateurDansData = {
+    ...profil,nom: nom, prenom: prenom, mail: mail , ...{ image }
+  };
+
+  if (role === "reparateur") {
+    profilModifie.description = typeof description === "string" ? description : profil.description;
+    profilModifie.categorie =typeof categorie === "string" ? categorie : profil.categorie;
+    profilModifie.zone =typeof zone === "string" ?zone : profil.zone;
+    profilModifie.disponibilites =typeof disponibilites === "string" ? disponibilites :profil.disponibilites;
+    profilModifie.nbReparationTermine =
+    typeof nbReparationTermine === "number" ? nbReparationTermine : profil.nbReparationTermine;
+  }
+
+  utilisateurs[index] = profilModifie;
+  await ecrireUtilisateurs(utilisateurs);
+
+  const { motDePasse, ...profilPublic } = profilModifie; // Comme ca ont envoie justeke profil sans mot de passe
+
+  return res.json({
+    message: "Profil mis à jour.",
+    profil: profilPublic,
+  });
+}
+
+app.put("/utilisateurs/:id", (req, res) =>
+  modifierProfil(req, res, "utilisateur")
+);
+
+app.put("/reparateurs/:id", (req, res) =>
+  modifierProfil(req, res, "reparateur")
+);
 
 
 
